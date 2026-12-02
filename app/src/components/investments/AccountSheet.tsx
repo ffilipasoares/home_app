@@ -5,7 +5,7 @@ import { Button } from "../ui/Button";
 import { AmountField, FieldError, FieldLabel } from "../ui/fields";
 import { FIELD } from "../ui/styles";
 import { parseAmount } from "../../lib/amount";
-import { formatCurrency, formatMoney } from "../../lib/format";
+import { formatCurrency, formatMoney, formatQuantity } from "../../lib/format";
 import { connectTrading212, disconnectTrading212, lookupSymbol, type SymbolMatch } from "../../lib/investments";
 import type { DisplayCurrency, InvestmentAccountSetting, InvestmentHolding, ValuedAccount, ValuedHolding } from "../../types";
 
@@ -62,7 +62,7 @@ function HoldingList({ holdings, currency }: { holdings: ValuedHolding[]; curren
             <span className="min-w-0 flex-1">
               <span className="block truncate text-[15px] font-medium">{h.name}</span>
               <span className="block truncate text-[13px] text-muted">
-                {h.quantity.toLocaleString(undefined, { maximumFractionDigits: 6 })} ×{" "}
+                {formatQuantity(h.quantity, 6)} ×{" "}
                 {h.price !== null && (h.priceCurrency ?? h.currency)
                   ? formatCurrency(h.price, (h.priceCurrency ?? h.currency) as string)
                   : "no price"}

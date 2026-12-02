@@ -38,3 +38,8 @@ input[type="date"]::-webkit-calendar-picker-indicator,
 input[type="month"]::-webkit-calendar-picker-indicator {
   filter: invert(0.8);
 }
+
+/* Hide amounts (lib/privacy.ts): what's typed in amount boxes shows as dots. */
+.hide-amounts input[inputmode="decimal"] {
+  -webkit-text-security: disc;
+}

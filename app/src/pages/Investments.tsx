@@ -11,7 +11,7 @@ import {
   subscribeInvestmentSettings,
 } from "../lib/investments";
 import { MUTED, SERIES } from "../lib/chartColors";
-import { formatMoney } from "../lib/format";
+import { formatMoney, formatQuantity } from "../lib/format";
 import { formatSyncTime } from "../lib/month";
 import { PageHeader } from "../components/ui/PageHeader";
 import { IconTile } from "../components/ui/IconTile";
@@ -21,6 +21,7 @@ import { ValueLine } from "../components/investments/ValueLine";
 import { AccountSheet } from "../components/investments/AccountSheet";
 import { HoldingSheet } from "../components/investments/HoldingSheet";
 import { CurrencyToggle } from "../components/CurrencyToggle";
+import { HideAmountsButton } from "../components/HideAmountsButton";
 import { ENTRY_CURRENCY } from "../types";
 import type {
   DisplayCurrency,
@@ -138,7 +139,10 @@ export function Investments() {
 
       <div className="space-y-10 px-5 pb-8">
         <section aria-label="Total value" className="rounded-3xl bg-surface p-5">
-          <p className="text-sm font-medium text-muted">Total value</p>
+          <div className="flex items-center gap-2">
+            <p className="text-sm font-medium text-muted">Total value</p>
+            <HideAmountsButton />
+          </div>
           <p className="mt-1 text-[40px] font-bold leading-tight tracking-tight tabular-nums">{formatMoney(total, currency)}</p>
           {gain !== undefined && (
             <p className="mt-1 text-[15px]">
@@ -193,7 +197,7 @@ export function Investments() {
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-[15px] font-medium">{h.name}</span>
                         <span className="block truncate text-[13px] text-muted">
-                          {account} · {h.quantity.toLocaleString(undefined, { maximumFractionDigits: 4 })} shares
+                          {account} · {formatQuantity(h.quantity)} shares
                         </span>
                       </span>
                       <span className="shrink-0 text-right">

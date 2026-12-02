@@ -1,4 +1,7 @@
+import { amountsHidden } from "./privacy";
+
 const formatters = new Map<string, Intl.NumberFormat>();
+const MASK = "•••";
 
 /** A currency code Intl accepts (three letters), so formatting never throws. */
 export function isCurrencyCode(currency: string | null | undefined): currency is string {
@@ -19,9 +22,23 @@ function formatterFor(currency: string): Intl.NumberFormat {
   return formatter;
 }
 
+/** The currency symbol with ••• where the number goes ("€•••"), for Hide amounts. */
+export function maskedCurrency(currency: string): string {
+  return formatterFor(currency)
+    .formatToParts(0)
+    .map((p) => (p.type === "integer" ? MASK : ["group", "decimal", "fraction"].includes(p.type) ? "" : p.value))
+    .join("");
+}
+
 /** Formats an amount in `currency` (EUR by default) with its symbol and cents. */
 export function formatCurrency(value: number, currency: string = "EUR"): string {
+  if (amountsHidden()) return maskedCurrency(currency);
   return formatterFor(currency).format(value);
+}
+
+/** A number of shares, up to `maxDigits` decimals (••• with Hide amounts). */
+export function formatQuantity(value: number, maxDigits = 4): string {
+  return amountsHidden() ? MASK : value.toLocaleString(undefined, { maximumFractionDigits: maxDigits });
 }
 
 /**

@@ -741,6 +741,12 @@ Realistic total: **under $1–2/month**, likely $0 most months.
      chart endpoint (`investments_price_history`); a Trading 212 ticker
      (AAPL_US_EQ, VUSAl_EQ) is read as a Yahoo symbol, or looked up by
      ISIN, then name.
+   - **Hide amounts** (asked for by the user, for showing the app to
+     someone): the eye next to Money left and Total value, or the switch
+     in Settings, shows every amount as €••• (formatted in one place,
+     `app/src/lib/format.ts`), share quantities as •••, chart axes masked
+     and amount boxes as dots; percentages stay. Remembered on the device
+     only (`app/src/lib/privacy.ts`, localStorage).
    - A € | £ switch in the header of every main page sets the app
      currency (the same setting as in Settings); every amount is already
      stored in both, so switching recalculates nothing.

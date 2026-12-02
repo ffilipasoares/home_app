@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { BottomSheet, SheetBody } from "../ui/BottomSheet";
 import { SegmentedControl } from "../ui/SegmentedControl";
 import { ValueLine, type TimeFormat } from "./ValueLine";
-import { formatCurrency, formatMoney, isCurrencyCode } from "../../lib/format";
+import { formatCurrency, formatMoney, formatQuantity, isCurrencyCode } from "../../lib/format";
 import { ErrorBoundary } from "../ErrorBoundary";
 import { fetchPriceHistory, type PriceHistory, type PriceRange } from "../../lib/investments";
 import type { DisplayCurrency, ValuedHolding } from "../../types";
@@ -119,7 +119,7 @@ function HoldingBody({ holding, accountLabel, currency }: { holding: ValuedHoldi
       {data && <p className="text-[12px] text-subtle">Price in {data.currency}, as the exchange quotes it. Prices can be delayed by up to 20 minutes.</p>}
 
       <div className="divide-y divide-line overflow-hidden rounded-xl bg-raised">
-        <Row label="Shares" value={holding.quantity.toLocaleString(undefined, { maximumFractionDigits: 6 })} />
+        <Row label="Shares" value={formatQuantity(holding.quantity, 6)} />
         <Row label="Your position" value={value !== undefined ? formatMoney(value, currency) : "—"} />
         {invested !== undefined && value !== undefined && (
           <Row

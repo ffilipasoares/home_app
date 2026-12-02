@@ -12,6 +12,8 @@ import { BottomSheet, SheetFooter } from "../components/ui/BottomSheet";
 import { Button } from "../components/ui/Button";
 import { SegmentedControl } from "../components/ui/SegmentedControl";
 import { CURRENCY_OPTIONS } from "../components/ui/styles";
+import { Toggle } from "../components/ui/fields";
+import { setAmountsHidden, useAmountsHidden } from "../lib/privacy";
 import { categoryLook } from "../lib/categoryLook";
 import { BankConnection } from "../components/settings/BankConnection";
 import { FilipaSalarySheet, JoaoSalarySheet } from "../components/settings/SalarySheets";
@@ -29,6 +31,7 @@ export function Settings() {
   const [settings, setSettings] = useState<UserSettings | null>(null);
   const [categories, setCategories] = useState<CategoryDef[]>([]);
   const [open, setOpen] = useState<OpenSheet>(null);
+  const amountsHiddenNow = useAmountsHidden();
   const close = () => setOpen(null);
 
   useEffect(() => subscribeUserSettings(uid, setSettings), [uid]);
@@ -72,6 +75,14 @@ export function Settings() {
                 saveDisplayCurrency(uid, displayCurrency);
               }}
               options={CURRENCY_OPTIONS}
+            />
+          </div>
+          <div className="mt-3">
+            <Toggle
+              title="Hide amounts"
+              description="Shows €••• instead of amounts, for showing the app to someone. Also the eye next to Money left."
+              checked={amountsHiddenNow}
+              onChange={setAmountsHidden}
             />
           </div>
         </section>

@@ -1,6 +1,7 @@
 import { HashRouter, Route, Routes, useLocation } from "react-router-dom";
 import type { ReactNode } from "react";
 import { ErrorBoundary } from "./components/ErrorBoundary";
+import { useAmountsHidden } from "./lib/privacy";
 import { AuthProvider } from "./lib/auth";
 import { AuthGate } from "./components/AuthGate";
 import { Dashboard } from "./pages/Dashboard";
@@ -37,8 +38,16 @@ export function App() {
   );
 }
 
-/** A crash on one page shows an error there; switching tab tries again. */
+/**
+ * A crash on one page shows an error there; switching tab tries again.
+ * Hide amounts redraws the page (amounts are formatted as they're drawn).
+ */
 function PageBoundary({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
-  return <ErrorBoundary resetKey={pathname}>{children}</ErrorBoundary>;
+  const hidden = useAmountsHidden();
+  return (
+    <ErrorBoundary key={hidden ? "hidden" : "shown"} resetKey={pathname}>
+      {children}
+    </ErrorBoundary>
+  );
 }
